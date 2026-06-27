@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Mine?</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #ffe6eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            transition: all 0.3s ease;
+        }
+
+        .question {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d6336c;
+            margin-bottom: 20px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emoji-container {
+            font-size: 90px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            width: 100%;
+            padding: 15px;
+            text-transform: uppercase;
+        }
+
+        #yes-btn {
+            background-color: #ff3366;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+        }
+
+        #yes-btn:hover {
+            transform: scale(1.05);
+            background-color: #e62e5c;
+        }
+
+        #no-btn {
+            background-color: #4caf50;
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        #no-btn:hover {
+            transform: scale(0.98);
+            background-color: #43a047;
+        }
+
+        .final-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .footer-text {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="card">
+        <div class="question" id="question-text">Will you be my most dialed number?</div>
+        
+        <div class="emoji-container" id="display-emoji">🐰💗</div>
+
+        <div class="btn-container" id="buttons-wrapper">
+            <button class="btn" id="yes-btn" onclick="handleYes()">YES</button>
+            <button class="btn" id="no-btn" onclick="handleNo()">NO</button>
+        </div>
+    </div>
+
+    <script>
+        const steps = [
+            {
+                question: "Will you be my most dialed number?",
+                noText: "NO",
+                emoji: "🐰💗"
+            },
+            {
+                question: "Will you be my plus 1?",
+                noText: "HUH? ARE YOU SURE",
+                emoji: "🥺👉👈"
+            },
+            {
+                question: "Will you be my home in a person?",
+                noText: "REALLY SURE?",
+                emoji: "🏠🧸"
+            },
+            {
+                question: "Will you be my fav distraction?",
+                noText: "ARE YOU POSITIVE?",
+                emoji: "📲✨"
+            },
+            {
+                question: "Will you be my passenger princess?",
+                noText: "JUST THINK ABOUT IT",
+                emoji: "👑🚗"
+            },
+            {
+                question: "Will you be my plot twist?",
+                noText: "IF YOU SAY NO I WILL BE SAD",
+                emoji: "💔😿"
+            },
+            {
+                question: "Will you be my plot twist?",
+                noText: "I WILL BE VERY SAD",
+                emoji: "😭🌧️"
+            },
+            {
+                question: "Will you be my plot twist?",
+                noText: "I WILL BE VERY VERY SAD...",
+                emoji: "🌊🌊"
+            }
+        ];
+
+        let currentStep = 0;
+        
+        const questionEl = document.getElementById('question-text');
+        const noBtnEl = document.getElementById('no-btn');
+        const yesBtnEl = document.getElementById('yes-btn');
+        const emojiEl = document.getElementById('display-emoji');
+        const containerEl = document.getElementById('card');
+
+        function updateScreen() {
+            const data = steps[currentStep];
+            questionEl.innerText = data.question;
+            noBtnEl.innerText = data.noText;
+            emojiEl.innerText = data.emoji;
+
+            // Grow the YES button scale slightly each time they press No
+            let newScale = 1 + (currentStep * 0.2);
+            yesBtnEl.style.transform = `scale(${newScale})`;
+        }
+
+        function handleNo() {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                updateScreen();
+            } else {
+                noBtnEl.style.display = 'none';
+            }
+        }
+
+        function handleYes() {
+            containerEl.innerHTML = `
+                <div class="final-screen">
+                    <div class="question" style="font-size: 28px;">Knew you would say YES!!</div>
+                    <div class="emoji-container" style="font-size: 110px;">🥰💖🎉</div>
+                    <div class="footer-text">wait this is not the end &gt;</div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
